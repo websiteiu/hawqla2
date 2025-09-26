@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدير كلمات المرور</title>
+    <link rel="icon" href="password_manager_icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="مدير كلمات مرور آمن وخفيف للأجهزة المحمولة">
+    <meta name="keywords" content="مدير كلمات المرور, أمان, حماية, كلمات مرور قوية, موبايل">
+    <style>
+:root {
+    --primary: #00aaff;
+    --secondary: #00cc66;
+    --danger: #ff3366;
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-card: #2a2a4a;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0c0;
+    --border: #404060;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.logo-icon {
+    background-color: var(--primary);
+    padding: 1rem;
+    border-radius: 15px;
+}
+
+.logo-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+.logo-text h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stat-icon {
+    background-color: var(--primary);
+    padding: 0.8rem;
+    border-radius: 10px;
+    color: white;
+    font-size: 1rem;
+    min-width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.add-btn {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.search-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+}
+
+.search-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.search-box i {
+    color: var(--text-secondary);
+}
+
+.search-box input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1rem;
+    outline: none;
+}
+
+.clear-search {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    display: none;
+}
+
+.search-box.has-content .clear-search {
+    display: block;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.empty-icon i {
+    font-size: 3rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.empty-state h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.passwords-list {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.password-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.password-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.password-item-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.website-favicon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+}
+
+.website-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.password-item-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0.6rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-btn.danger {
+    color: var(--danger);
+}
+
+.password-item-details {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.password-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    background-color: var(--bg-secondary);
+    border-radius: 8px;
+}
+
+.password-detail-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.password-detail-value {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 1.5rem;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-title h2 {
+    font-size: 1.3rem;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.input-container {
+    position: relative;
+}
+
+.input-container input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.password-container input {
+    padding-left: 6rem;
+}
+
+.toggle-password,
+.generate-password {
+    position: absolute;
+    left: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.generate-password {
+    left: 3rem;
+}
+
+.password-strength {
+    margin-top: 0.5rem;
+}
+
+.strength-bar {
+    width: 100%;
+    height: 5px;
+    background-color: var(--bg-secondary);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.strength-text {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 0.3rem;
+}
+
+.save-btn {
+    width: 100%;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+.confirmation-modal {
+    background-color: var(--bg-card);
+    border-radius: 15px;
+    padding: 1.5rem;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+.confirmation-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.confirmation-message {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.confirmation-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.confirm-btn, .cancel-btn {
+    flex: 1;
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.confirm-btn {
+    background-color: var(--danger);
+    color: white;
+    border: none;
+}
+
+.cancel-btn {
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.toast {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.toast.success {
+    border-left: 4px solid var(--secondary);
+}
+
+.toast.error {
+    border-left: 4px solid var(--danger);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0.5rem;
+    }
+    .stats-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>مدير كلمات المرور</h1>
+                </div>
+            </div>
+            <p class="subtitle">آمن، سريع، ومناسب للموبايل</p>
+        </header>
+
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-key"></i></div>
+                <div class="stat-info">
+                    <div class="stat-number" id="totalPasswords">0</div>
+                    <div class="stat-label">كلمة مرور</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-info">
+                    <div class="stat-number" id="lastAdded">-</div>
+                    <div class="stat-label">آخر إضافة</div>
+                </div>
+            </div>
+        </div>
+
+        <button id="addPasswordBtn" class="add-btn">
+            <i class="fas fa-plus"></i>
+            <span>إضافة كلمة مرور</span>
+        </button>
+
+        <div id="searchContainer" class="search-container" style="display: none;">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="بحث...">
+                <button id="clearSearch" class="clear-search"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+            <div class="empty-icon"><i class="fas fa-lock"></i></div>
+            <h2>لا توجد كلمات مرور</h2>
+            <p>ابدأ بإضافة كلمة مرور جديدة.</p>
+        </div>
+
+        <div id="passwordsList" class="passwords-list" style="display: none;"></div>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title"><h2>إضافة كلمة مرور</h2></div>
+                <button id="closeBtn" class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="passwordForm">
+                <div class="form-group">
+                    <label for="website">الموقع</label>
+                    <div class="input-container">
+                        <input type="text" id="website" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <div class="input-container">
+                        <input type="text" id="username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <div class="input-container password-container">
+                        <button type="button" id="togglePassword" class="toggle-password"><i class="fas fa-eye"></i></button>
+                        <button type="button" id="generatePassword" class="generate-password"><i class="fas fa-magic"></i></button>
+                        <input type="password" id="password" required>
+                    </div>
+                    <div id="passwordStrength" class="password-strength">
+                        <div class="strength-bar"><div class="strength-fill"></div></div>
+                        <div class="strength-text"></div>
+                    </div>
+                </div>
+                <button type="submit" class="save-btn">حفظ</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="confirmationOverlay" class="modal-overlay">
+        <div class="confirmation-modal">
+            <h3 class="confirmation-title">تأكيد الحذف</h3>
+            <p class="confirmation-message">هل أنت متأكد؟</p>
+            <div class="confirmation-actions">
+                <button id="confirmDeleteBtn" class="confirm-btn">حذف</button>
+                <button id="cancelDeleteBtn" class="cancel-btn">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+const elements = {
+    addPasswordBtn: document.getElementById('addPasswordBtn'),
+    modalOverlay: document.getElementById('modalOverlay'),
+    closeBtn: document.getElementById('closeBtn'),
+    passwordForm: document.getElementById('passwordForm'),
+    emptyState: document.getElementById('emptyState'),
+    passwordsList: document.getElementById('passwordsList'),
+    searchContainer: document.getElementById('searchContainer'),
+    searchInput: document.getElementById('searchInput'),
+    clearSearch: document.getElementById('clearSearch'),
+    togglePassword: document.getElementById('togglePassword'),
+    generatePassword: document.getElementById('generatePassword'),
+    passwordInput: document.getElementById('password'),
+    websiteInput: document.getElementById('website'),
+    passwordStrength: document.getElementById('passwordStrength'),
+    totalPasswordsEl: document.getElementById('totalPasswords'),
+    lastAddedEl: document.getElementById('lastAdded'),
+    toastContainer: document.getElementById('toastContainer'),
+    confirmationOverlay: document.getElementById('confirmationOverlay'),
+    confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
+    cancelDeleteBtn: document.getElementById('cancelDeleteBtn'),
+};
+
+const STORAGE_KEY = 'passwordManager_passwords_lite';
+let passwordToDelete = null;
+
+document.addEventListener('DOMContentLoaded', init);
+
+function init() {
+    loadPasswords();
+    updateStats();
+    initEventListeners();
+}
+
+function initEventListeners() {
+    elements.addPasswordBtn?.addEventListener('click', openModal);
+    elements.closeBtn?.addEventListener('click', closeModal);
+    elements.modalOverlay?.addEventListener('click', (e) => {
+        if (e.target === elements.modalOverlay) closeModal();
+    });
+    elements.passwordForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        savePassword();
+    });
+    elements.togglePassword?.addEventListener('click', togglePasswordVisibility);
+    elements.generatePassword?.addEventListener('click', generateAndSetPassword);
+    elements.passwordInput?.addEventListener('input', (e) => updatePasswordStrength(e.target.value));
+    elements.searchInput?.addEventListener('input', (e) => {
+        searchPasswords(e.target.value);
+        updateSearchBoxState();
+    });
+    elements.clearSearch?.addEventListener('click', clearSearch);
+    elements.confirmDeleteBtn?.addEventListener('click', confirmDelete);
+    elements.cancelDeleteBtn?.addEventListener('click', cancelDelete);
+    elements.confirmationOverlay?.addEventListener('click', (e) => {
+        if (e.target === elements.confirmationOverlay) cancelDelete();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (elements.modalOverlay?.classList.contains('active')) closeModal();
+            if (elements.confirmationOverlay?.classList.contains('active')) cancelDelete();
+        }
+    });
+}
+
+function updateSearchBoxState() {
+    const searchBox = elements.searchInput?.parentElement;
+    if (searchBox) {
+        if (elements.searchInput.value.trim()) {
+            searchBox.classList.add('has-content');
+        } else {
+            searchBox.classList.remove('has-content');
+        }
+    }
+}
+
+function openModal() {
+    elements.modalOverlay?.classList.add('active');
+    elements.websiteInput?.focus();
+}
+
+function closeModal() {
+    elements.modalOverlay?.classList.remove('active');
+    elements.passwordForm?.reset();
+    updatePasswordStrength('');
+}
+
+function togglePasswordVisibility() {
+    const type = elements.passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+    elements.passwordInput.setAttribute('type', type);
+    const icon = elements.togglePassword.querySelector('i');
+    icon.classList.toggle('fa-eye');
+    icon.classList.toggle('fa-eye-slash');
+}
+
+function generateAndSetPassword() {
+    const password = generateStrongPassword(16);
+    elements.passwordInput.value = password;
+    elements.passwordInput.setAttribute('type', 'text');
+    updatePasswordStrength(password);
+    showToast('تم توليد كلمة مرور قوية!', 'success');
+}
+
+function generateStrongPassword(length = 16) {
+    const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()';
+    let password = '';
+    for (let i = 0; i < length; i++) {
+        password += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return password;
+}
+
+function updatePasswordStrength(password) {
+    const strengthFill = elements.passwordStrength?.querySelector('.strength-fill');
+    const strengthText = elements.passwordStrength?.querySelector('.strength-text');
+    if (!strengthFill || !strengthText) return;
+
+    let score = 0;
+    if (password.length >= 8) score++;
+    if (password.length >= 12) score++;
+    if (/[A-Z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    const percentage = (score / 5) * 100;
+    strengthFill.style.width = `${percentage}%`;
+
+    if (score <= 2) {
+        strengthFill.style.backgroundColor = '#ff3366';
+        strengthText.textContent = 'ضعيفة';
+    } else if (score <= 4) {
+        strengthFill.style.backgroundColor = '#ffaa00';
+        strengthText.textContent = 'متوسطة';
+    } else {
+        strengthFill.style.backgroundColor = '#00cc66';
+        strengthText.textContent = 'قوية';
+    }
+    if (!password) strengthText.textContent = '';
+}
+
+function getPasswords() {
+    try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        return stored ? JSON.parse(stored) : [];
+    } catch (e) { return []; }
+}
+
+function savePassword() {
+    const website = elements.websiteInput.value.trim();
+    const username = document.getElementById('username').value.trim();
+    const password = elements.passwordInput.value.trim();
+    if (!website || !username || !password) return;
+
+    const passwords = getPasswords();
+    const passwordData = { id: Date.now(), website, username, password, createdAt: new Date().toISOString() };
+    const updatedPasswords = [...passwords, passwordData];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedPasswords));
+    
+    loadPasswords();
+    updateStats();
+    closeModal();
+    showToast('تم الحفظ بنجاح!', 'success');
+}
+
+function loadPasswords() {
+    const passwords = getPasswords();
+    if (passwords.length === 0) {
+        elements.emptyState.style.display = 'block';
+        elements.passwordsList.style.display = 'none';
+        elements.searchContainer.style.display = 'none';
+    } else {
+        elements.emptyState.style.display = 'none';
+        elements.passwordsList.style.display = 'block';
+        elements.searchContainer.style.display = 'block';
+        displayPasswords(passwords);
+    }
+}
+
+function displayPasswords(passwords) {
+    elements.passwordsList.innerHTML = '';
+    const sorted = passwords.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    sorted.forEach(p => elements.passwordsList.appendChild(createPasswordItem(p)));
+}
+
+function createPasswordItem(password) {
+    const div = document.createElement('div');
+    div.className = 'password-item';
+    div.innerHTML = `
+        <div class="password-item-header">
+            <div class="password-item-title">
+                <div class="website-favicon"><i class="fas fa-globe"></i></div>
+                <span class="website-name">${escapeHtml(password.website)}</span>
+            </div>
+            <div class="password-item-actions">
+                <button class="action-btn" onclick="copyToClipboard('${escapeHtml(password.username)}')"><i class="fas fa-user"></i></button>
+                <button class="action-btn" onclick="copyToClipboard('${escapeHtml(password.password)}')"><i class="fas fa-key"></i></button>
+                <button class="action-btn danger" onclick="showDeleteConfirmation(${password.id})"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>
+        <div class="password-item-details">
+            <div class="password-detail">
+                <span class="password-detail-label">اسم المستخدم:</span>
+                <span class="password-detail-value">${escapeHtml(password.username)}</span>
+            </div>
+            <div class="password-detail">
+                <span class="password-detail-label">كلمة المرور:</span>
+                <span class="password-detail-value">••••••••</span>
+            </div>
+        </div>
+    `;
+    return div;
+}
+
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        showToast('تم النسخ!', 'success');
+    });
+}
+
+function showDeleteConfirmation(id) {
+    passwordToDelete = id;
+    elements.confirmationOverlay.classList.add('active');
+}
+
+function cancelDelete() {
+    passwordToDelete = null;
+    elements.confirmationOverlay.classList.remove('active');
+}
+
+function confirmDelete() {
+    if (!passwordToDelete) return;
+    let passwords = getPasswords();
+    passwords = passwords.filter(p => p.id !== passwordToDelete);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(passwords));
+    loadPasswords();
+    updateStats();
+    cancelDelete();
+    showToast('تم الحذف!', 'error');
+}
+
+function searchPasswords(query) {
+    const passwords = getPasswords();
+    const filtered = passwords.filter(p => 
+        p.website.toLowerCase().includes(query.toLowerCase()) || 
+        p.username.toLowerCase().includes(query.toLowerCase())
+    );
+    displayPasswords(filtered);
+}
+
+function clearSearch() {
+    elements.searchInput.value = '';
+    loadPasswords();
+    updateSearchBoxState();
+}
+
+function updateStats() {
+    const passwords = getPasswords();
+    elements.totalPasswordsEl.textContent = passwords.length;
+    if (passwords.length > 0) {
+        const lastAdded = new Date(passwords.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))[0].createdAt);
+        elements.lastAddedEl.textContent = lastAdded.toLocaleDateString('ar-EG');
+    } else {
+        elements.lastAddedEl.textContent = '-';
+    }
+}
+
+function showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+    elements.toastContainer.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+function escapeHtml(str) {
+    return str.replace(/[&<>'"/]/g, (s) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '/': '&#x2F;'
+    }[s]));
+}
+
+    </script>
+</body>
+</html>
+
